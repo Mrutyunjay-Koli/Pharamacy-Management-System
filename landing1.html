@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Categories</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        .category-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .category {
+            width: 30%;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .category h2 {
+            color: #007bff;
+            text-align: center;
+        }
+
+        .medicine-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .medicine-list li {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        @media (max-width: 768px) {
+            .category {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Medicines by Category</h1>
+    <div class="category-container">
+        <div class="category">
+            <h2>Pain Relievers</h2>
+            <ul class="medicine-list">
+                <li>Paracetamol</li>
+                <li>Ibuprofen</li>
+                <li>Aspirin</li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h2>Antibiotics</h2>
+            <ul class="medicine-list">
+                <li>Amoxicillin</li>
+                <li>Ciprofloxacin</li>
+                <li>Doxycycline</li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h2>Cold & Flu</h2>
+            <ul class="medicine-list">
+                <li>Cetrizine</li>
+                <li>Phenylephrine</li>
+                <li>Dextromethorphan</li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>

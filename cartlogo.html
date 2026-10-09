@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart with Logo</title>
+  <style>
+    .cart-logo-container {
+      position: relative;
+      display: inline-block;
+      margin: 20px;
+    }
+
+    .cart-logo {
+      width: 50px; /* Adjust size */
+      height: auto;
+    }
+
+    .item-count-badge {
+      position: absolute;
+      top: -5px;
+      right: -10px;
+      background-color: red;
+      color: white;
+      border-radius: 50%;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0;
+    }
+
+    .cart-item img {
+      width: 50px;
+      height: auto;
+    }
+
+    .cart-total {
+      margin-top: 20px;
+    }
+
+    .delete-btn {
+      background-color: red;
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 5px 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cart Logo with Item Count Badge -->
+  <div class="cart-header">
+    <div class="cart-logo-container">
+      <img src="https://via.placeholder.com/50" alt="Cart Logo" class="cart-logo">
+      <span id="cart-item-count" class="item-count-badge">0</span>
+    </div>
+  </div>
+
+  <!-- Cart Items Display -->
+  <div id="cart-items-container"></div>
+
+  <!-- Dummy button to add an item to the cart -->
+  <button onclick="addItemToCart()">Add Item to Cart</button>
+
+  <script src="cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,533 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5fbff;
+    color: #222;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 6%;
+
+    background: white;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+
+    position: relative;
+    z-index: 1000;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    text-decoration: none;
+
+    min-width: 200px;
+}
+
+.logo img {
+    width: 52px;
+    height: 52px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 2px solid #0b9ed8;
+}
+
+.logo span {
+    font-size: 24px;
+    font-weight: 700;
+
+    color: #087ea4;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.headbar {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 35px;
+
+    flex: 1;
+}
+
+.headbar a {
+    position: relative;
+
+    text-decoration: none;
+
+    color: #333;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    padding: 10px 0;
+
+    transition: 0.3s;
+}
+
+.headbar a:hover,
+.headbar a.active {
+    color: #0795c7;
+}
+
+
+/* Underline animation */
+
+.headbar a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 3px;
+
+    border-radius: 10px;
+
+    background: #0795c7;
+
+    transition: width 0.3s ease;
+}
+
+.headbar a:hover::after,
+.headbar a.active::after {
+    width: 100%;
+}
+
+
+/* =========================
+   HELPLINE
+========================= */
+
+.menubtn {
+    min-width: 190px;
+
+    display: flex;
+    justify-content: flex-end;
+}
+
+.helpline {
+    position: relative;
+}
+
+.helpline button {
+    position: relative;
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #08a6d9,
+        #0678b7
+    );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(0, 126, 180, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+.helpline button:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(0, 126, 180, 0.35);
+}
+
+
+/* HELPLINE NUMBER */
+
+.helpline-number {
+    position: absolute;
+
+    top: 58px;
+    right: 0;
+
+    background: #222;
+
+    color: white;
+
+    padding: 11px 17px;
+
+    border-radius: 8px;
+
+    white-space: nowrap;
+
+    font-size: 14px;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(-8px);
+
+    transition: all 0.25s ease;
+
+    z-index: 9999;
+}
+
+
+/* Arrow */
+
+.helpline-number::before {
+    content: "";
+
+    position: absolute;
+
+    top: -7px;
+    right: 25px;
+
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 7px solid #222;
+}
+
+
+/* Show number */
+
+.helpline button:hover .helpline-number {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* =========================
+   MAIN HERO
+========================= */
+
+.main {
+    min-height: calc(100vh - 80px);
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 60px 8%;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(240, 251, 255, 0.98),
+            rgba(240, 251, 255, 0.82)
+        );
+}
+
+
+/* Decorative circles */
+
+.main::before {
+    content: "";
+
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    right: -150px;
+    top: -120px;
+
+    background: rgba(10, 164, 215, 0.12);
+
+    border-radius: 50%;
+}
+
+.main::after {
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    right: 100px;
+    bottom: -120px;
+
+    background: rgba(10, 164, 215, 0.08);
+
+    border-radius: 50%;
+}
+
+
+/* =========================
+   HERO CONTENT
+========================= */
+
+.left {
+    max-width: 650px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.small-title {
+    color: #0795c7;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.left h2 {
+    font-size: 42px;
+
+    line-height: 1.15;
+
+    color: #1d2935;
+
+    margin-bottom: 12px;
+}
+
+.left h2 span {
+    color: #0795c7;
+}
+
+.left h1 {
+    font-size: 50px;
+
+    line-height: 1.1;
+
+    color: #0b6f91;
+
+    margin-bottom: 20px;
+}
+
+.description {
+    max-width: 520px;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+
+    color: #5b6870;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.btn {
+    width: 180px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 30px;
+
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    transition: all 0.3s ease;
+
+    cursor: pointer;
+}
+
+
+/* Primary */
+
+.primary-btn {
+    background: #0795c7;
+    color: white;
+
+    border: 2px solid #0795c7;
+
+    box-shadow: 0 5px 15px rgba(7, 149, 199, 0.25);
+}
+
+.primary-btn:hover {
+    background: #067ca8;
+    border-color: #067ca8;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(7, 149, 199, 0.35);
+}
+
+
+/* Secondary */
+
+.secondary-btn {
+    background: white;
+    color: #0795c7;
+
+    border: 2px solid #0795c7;
+}
+
+.secondary-btn:hover {
+    background: #0795c7;
+    color: white;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(7, 149, 199, 0.25);
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 850px) {
+
+    .header {
+        height: auto;
+
+        padding: 15px 5%;
+
+        flex-wrap: wrap;
+
+        gap: 15px;
+    }
+
+    .logo {
+        min-width: auto;
+    }
+
+    .headbar {
+        order: 3;
+
+        width: 100%;
+
+        gap: 25px;
+    }
+
+    .menubtn {
+        min-width: auto;
+
+        margin-left: auto;
+    }
+
+    .main {
+        min-height: calc(100vh - 130px);
+
+        padding: 50px 7%;
+    }
+
+    .left h2 {
+        font-size: 32px;
+    }
+
+    .left h1 {
+        font-size: 40px;
+    }
+}
+
+
+@media (max-width: 550px) {
+
+    .logo span {
+        font-size: 20px;
+    }
+
+    .logo img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .headbar {
+        gap: 18px;
+    }
+
+    .headbar a {
+        font-size: 14px;
+    }
+
+    .helpline button {
+        padding: 10px 14px;
+
+        font-size: 13px;
+    }
+
+    .left h2 {
+        font-size: 28px;
+    }
+
+    .left h1 {
+        font-size: 34px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .buttons {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .btn {
+        width: 100%;
+
+        text-align: center;
+    }
+}

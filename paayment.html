@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Page</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    .container {
+      width: 100%;
+      max-width: 600px;
+      margin: 50px auto;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+    h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #333;
+      text-align: center;
+    }
+    .payment-option {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+    .payment-option label {
+      cursor: pointer;
+      padding: 10px 20px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      text-align: center;
+      transition: border-color 0.3s ease;
+    }
+    .payment-option input[type="radio"] {
+      display: none;
+    }
+    .payment-option input[type="radio"]:checked + label {
+      border-color: #007bff;
+      background-color: #f1f5f9;
+    }
+    .payment-method {
+      margin-bottom: 20px;
+    }
+    .hidden {
+      display: none;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+    .payment-btn {
+      width: 100%;
+      padding: 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    .payment-btn:hover {
+      background-color: #0056b3;
+      transform: scale(1.02);
+    }
+    .payment-btn:active {
+      background-color: #004080;
+    }
+    .success-message {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 20px;
+      border: 1px solid #c3e6cb;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 16px;
+      position: absolute;
+      bottom: 20px;
+      width: calc(100% - 60px);
+      left: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Select Payment Method</h2>
+
+    <!-- Payment Options -->
+    <div class="payment-option">
+      <input type="radio" id="upi" name="payment" value="upi" onclick="showPaymentMethod('upi')" checked>
+      <label for="upi"><i class="fas fa-mobile-alt"></i> UPI</label>
+      
+      <input type="radio" id="credit-card" name="payment" value="credit-card" onclick="showPaymentMethod('credit-card')">
+      <label for="credit-card"><i class="fas fa-credit-card"></i> Credit Card</label>
+      
+      <input type="radio" id="cod" name="payment" value="cod" onclick="showPaymentMethod('cod')">
+      <label for="cod"><i class="fas fa-money-bill-wave"></i> COD</label>
+    </div>
+
+    <!-- UPI Payment Form -->
+    <div id="upi-method" class="payment-method">
+      <label for="upi-id">UPI ID</label>
+      <input type="text" id="upi-id" name="upi_id" placeholder="example@bank" required>
+    </div>
+
+    <!-- Credit Card Payment Form -->
+    <div id="credit-card-method" class="payment-method hidden">
+      <label for="card-name">Name on Card</label>
+      <input type="text" id="card-name" name="card_name" placeholder="John Doe">
+      
+      <label for="card-number">Card Number</label>
+      <input type="number" id="card-number" name="card_number" placeholder="1234 5678 9101 1121">
+      
+      <label for="exp-date">Expiry Date</label>
+      <input type="text" id="exp-date" name="exp_date" placeholder="MM/YY">
+      
+      <label for="cvv">CVV</label>
+      <input type="password" id="cvv" name="cvv" placeholder="123">
+    </div>
+
+    <!-- Cash on Delivery (COD) -->
+    <div id="cod-method" class="payment-method hidden">
+      <p>No payment is required online. You will pay on delivery.</p>
+    </div>
+
+    <!-- Payment Button -->
+    <button type="button" class="payment-btn" onclick="placeOrder()">Proceed to Pay</button>
+
+    <!-- Success Message -->
+    <div id="success-message" class="success-message hidden">
+      Thank you! Your order has been placed successfully.
+    </div>
+  </div>
+
+  <script>
+    // Function to display the selected payment method form
+    function showPaymentMethod(method) {
+      // Hide all payment methods
+      document.getElementById('upi-method').classList.add('hidden');
+      document.getElementById('credit-card-method').classList.add('hidden');
+      document.getElementById('cod-method').classList.add('hidden');
+
+      // Show selected payment method
+      if (method === 'upi') {
+        document.getElementById('upi-method').classList.remove('hidden');
+      } else if (method === 'credit-card') {
+        document.getElementById('credit-card-method').classList.remove('hidden');
+      } else if (method === 'cod') {
+        document.getElementById('cod-method').classList.remove('hidden');
+      }
+    }
+
+    // Function to show success message after payment
+    function placeOrder() {
+      // Simulate order placed (in a real case, you'd submit the form to the server)
+      document.getElementById('success-message').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>

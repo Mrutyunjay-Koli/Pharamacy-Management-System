@@ -1,0 +1,205 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Medicine Management</title>
+
+    <link rel="stylesheet" href="admin-sidebar.css">
+    <link rel="stylesheet" href="add-medicine.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+  <div class="sidebar">
+
+    <div class="admin-section">
+
+        <div class="profile-icon">
+                A
+            </div>
+
+            <h2>Admin</h2>
+
+            <ul>
+
+                <li>
+                    <a href="admin.php">
+                        <i class="fas fa-home"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="register.php" class="active">
+                        <i class="fas fa-user"></i>
+                        Registration
+                    </a>
+                </li>
+
+                <li>
+                    <a href="adminlogin.php">
+                        <i class="fas fa-right-to-bracket"></i>
+                        Login
+                    </a>
+                </li>
+
+                <!-- <li>
+                    <a href="#">
+                        <i class="fas fa-pills"></i>
+                        Medicine
+                    </a>
+                </li> -->
+
+                <li class="submenu">
+                <a href="add medicine.html">
+                    <i class="fas fa-plus"></i>
+                    Add / Delete Med
+                </a>
+            </li>
+
+            <li class="submenu">
+                <a href="adminmedstock.php">
+                    <i class="fas fa-boxes-stacked"></i>
+                    Medicine Stock
+                </a>
+            </li>
+
+                <li>
+                    <a href="usercontact.php">
+                        <i class="fas fa-file-alt"></i>
+                        User Contact
+                    </a>
+                </li>
+
+                <li>
+                    <a href="review.php">
+                        <i class="fas fa-star"></i>
+                        Review
+                    </a>
+                </li>
+
+                <li>
+                    <a href="sales_chart.html">
+                        <i class="fas fa-chart-line"></i>
+                        Report
+                    </a>
+                </li>
+
+                <li>
+                    <a href="admin_orders.php">
+                        <i class="fas fa-shopping-cart"></i>
+                        Order Status
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- Logout -->
+
+        <div class="logout">
+
+            <a href="adminform1.php">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <div id="feedback-banner" style="display:none; margin-bottom:1rem; padding:0.9rem 1.2rem; border-radius:8px; font-weight:600;"></div>
+
+        <div class="forms-container">
+            <!-- Add Medicine Form -->
+            <div class="form-box">
+                <h2>Add New Medicine</h2>
+                <form action="upload.php" method="post" enctype="multipart/form-data">
+                    <label for="f1">Upload Image of Medicine:</label>
+                    <input type="file" name="f1" id="f1"><br>
+
+                    <label for="f5">Enter Name of Medicine:</label>
+                    <input type="text" name="f5" id="f5" placeholder="Enter name of medicine"><br>
+
+                    <label for="f7">Category:</label>
+                    <input type="text" name="f7" id="f7" placeholder="e.g. Pain Relief, Vitamins"><br>
+
+                    <label for="f8">Description:</label>
+                    <input type="text" name="f8" id="f8" placeholder="Short description of the medicine"><br>
+
+                    <label for="f2">Enter Price of the Medicine:</label>
+                    <input type="text" name="f2" id="f2" placeholder="Enter price"><br>
+
+                    <label for="f6">Enter Stock of Medicine:</label>
+                    <input type="text" name="f6" id="f6" placeholder="Enter stock of medicine"><br>
+
+                    <label for="f3">Enter Manufacturing Date:</label>
+                    <input type="date" name="f3" id="f3"><br>
+
+                    <label for="f4">Enter Expiry Date:</label>
+                    <input type="date" name="f4" id="f4"><br>
+
+                    <input type="submit" value="Add Medicine">
+                </form>
+            </div>
+
+
+            <div class="form-box">
+                <h2>Medicine to update</h2>
+                <form action="update.php" method="post">
+                    <label for="t1">Medicine Name To Update</label>
+                    <input type="text" name="t6" placeholder="Medicine name">
+                    <label for="t2">Stock Of Medicine</label>
+                    <input type="text" name="t7" placeholder="Stock of medicine">
+                    <input type="submit" value="Update Medicine">
+                </form>
+            </div>
+
+
+
+            <div class="form-box">
+                <h2>Medicine to delete</h2>
+                <form action="deletemed.php" method="post">
+                    <label for="t1">Medicine Name To Delete</label>
+                    <input type="text" name="t6" placeholder="Medicine name">
+
+                    <input type="submit" value="Delete Medicine">
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const banner = document.getElementById('feedback-banner');
+
+            if (params.has('added')) {
+                banner.textContent = "Medicine added successfully.";
+                banner.style.background = "#e3f9e9";
+                banner.style.color = "#2e8b57";
+                banner.style.display = "block";
+            } else if (params.has('updated')) {
+                banner.textContent = "Stock updated successfully.";
+                banner.style.background = "#e3f9e9";
+                banner.style.color = "#2e8b57";
+                banner.style.display = "block";
+            } else if (params.has('deleted')) {
+                banner.textContent = "Medicine deleted successfully.";
+                banner.style.background = "#e3f9e9";
+                banner.style.color = "#2e8b57";
+                banner.style.display = "block";
+            } else if (params.has('error')) {
+                banner.textContent = decodeURIComponent(params.get('error').replace(/\+/g, ' '));
+                banner.style.background = "#fdeeee";
+                banner.style.color = "#c0392b";
+                banner.style.display = "block";
+            }
+        })();
+    </script>
+
+</body>
+</html>

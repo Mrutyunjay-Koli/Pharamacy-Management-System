@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f7f6;
+    min-height: 100vh;
+}
+
+.cart-confirm-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.cart-confirm-card {
+    background: #fff;
+    max-width: 520px;
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 2.5rem 2rem;
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 3.5rem;
+    color: #2ecc71;
+    margin-bottom: 0.75rem;
+}
+
+.cart-confirm-card h2 {
+    font-size: 1.6rem;
+    color: #222;
+    margin-bottom: 0.4rem;
+}
+
+.success-sub {
+    color: #777;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.added-product {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    text-align: left;
+    background: #f9fafb;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1.8rem;
+}
+
+.added-product img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+    background: #fff;
+}
+
+.added-product-info .category {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #2e8b57;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.added-product-info h3 {
+    font-size: 1.1rem;
+    color: #222;
+    margin: 0.2rem 0 0.3rem;
+}
+
+.added-product-info .price {
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 0.2rem;
+}
+
+.qty-in-cart {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.cart-confirm-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-secondary,
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary {
+    background: #eee;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #ddd;
+}
+
+.btn-primary {
+    background: #2e8b57;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #256e46;
+}
+
+@media (max-width: 480px) {
+
+    .added-product {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cart-confirm-actions {
+        flex-direction: column;
+    }
+
+}

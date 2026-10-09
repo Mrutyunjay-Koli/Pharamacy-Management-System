@@ -1,0 +1,363 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background :url('point.jpg');
+    background-size :70%;
+    background-position:center; 
+    background-repeat: no-repeat; 
+
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007BFF;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+
+
+    <body>
+   
+    <div class="login-container">
+        <h2>Login</h2>
+        <form action="home.html" method="post">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="username" required>
+                <i class='bx bxs-user'></i>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="password" required>
+                <i class='bx bxs-lock'></i>
+            </div>
+            
+                <button type="submit">Login</button>
+              
+            
+            
+        </form>
+    </div>
+</body>
+<div class="form-group">
+<label for="password">Password:</label>
+<input type="password" id="password" name="password" placeholder="password" required>
+<i class='bx bxs-lock'></i>
+</div>
+
+
+<!-- sifn in -->
+
+<h1>Login</h1>
+                <div class="social-container">
+                    <a href="#" class="social"><i class="fa fa-facebook-official" aria-hidden="true"></i>
+                    </a>
+                    <a href="#" class="social"><i class="fa fa-google-plus" aria-hidden="true"></i>
+                    </a>
+                    <a href="#" class="social"><i class="fa fa-linkedin" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <span>Or Use Your Account</span>
+
+                <div class="input-field">
+                    <i class="fa fa-user"></i>
+                    <input type="text" placeholder="username">
+                </div>
+                <div class="input-field">
+                    <i class="fa fa-lock"></i>
+                    <input type="password" placeholder="password">
+                </div>
+                <a href="#">Forget Password?</a><br>
+                <button>Sign-IN</button>
+                
+
+
+                <!-- code for css -->
+
+
+                :root{
+                    --black:black;
+                    --purple:purple;
+                    --light-color:#666;
+                    --box-shadow:0. 5rem 1.5rem rgba(0,0,0,.1);
+                }
+                *{
+                    font-family:'andika';
+                    margin:0;
+                    padding:0;
+                    box-sizing:border-box;
+                    border:none;
+                    outline:none;
+                    text-decoration:none;
+                    text-transform:none;
+                    transition:all .2s linear;
+                }
+                html{
+                    font-size:62.5%;
+                    overflow-x:hidden;
+                    scroll-padding-top:7rem;
+                    scroll-behavior:smooth;
+                    
+                }
+                
+                body{
+                    background:#fff;
+                }
+                
+                .header{
+                    height:100px;
+                    position:fixed;
+                    top:0;
+                    left:0;
+                    right:0;
+                    display:flex;
+                    align-items:center;
+                    border:1px solid;
+                    justify-content:space-between;
+                    padding:2rem 9%;
+                    background:#fff;
+                    z-index:1000;
+                    box-shadow:var(--box-shadow);
+                }
+                
+                .header .logo img{
+                    margin-left:5px;
+                    height:70%;
+                    width:40%;
+                    display:inline-block;
+                }
+                
+                .header .headbar a{
+                    font-size:1.7rem;
+                    border-radius: .5rem;
+                    padding: .5rem 1.5rem;
+                    color:var(--light-color);
+                }
+                .header .headbar a:hover{
+                    color:#fff;
+                    background:linear-gradient(120deg,#FBA2FF 40%,#663399);
+                }
+                .header .menubtn{
+                    margin-right:60px;
+                }
+                .header .menubtn button{
+                    padding:10px 45px;
+                    text-align:center;
+                    font-size:14px;
+                    color:#fff;
+                    border:none;
+                    background-image:linear-gradient(to right,#649bff,#0070fa,#649bff);
+                    border-radius:10px;
+                }
+                
+                .header .icon div{
+                    cursor:pointer;
+                    margin-left:  .5rem;
+                    height:4.5rem;
+                    width:4.5rem;
+                    line-height:4.5rem;
+                    text-align:center;
+                    font-size:2rem;
+                    color:var(--black);
+                    border-radius: 50%;
+                    background: #eee;
+                }
+                .header .icon div:hover{
+                    color:#fff;
+                    background:linear-gradient(120deg,#FBA2FF 40%,#663399); 
+                }
+                
+                .header .search-form{
+                    border:1px solid;
+                    position:absolute;
+                    top:110%;
+                    right:-110%;
+                    width:50rem;
+                    height:5rem;
+                    background:#fff;
+                    border-radius: .5rem;
+                    overflow:hidden;
+                    display:flex;
+                    align-items:center;
+                    box-shadow: var(--box-shadow);
+                }
+                
+                .header .search-form.active{
+                    right:2rem;
+                
+                }
+                
+                .header .search-form input{
+                    height: 100%;
+                    width: 100%;
+                    background: none;
+                    text-transform: none;
+                    font-size: 1.6rem;
+                    color: var(--black);
+                    padding: 0 1.5rem;
+                }
+                
+                .header .search-form label{
+                    font-size: 2.2rem;
+                    padding-right: 1.5rem;
+                    color: var(--black);
+                    cursor: pointer;
+                }
+                
+                .header .search-form label:hover{
+                    color:var(--dark-pink);
+                }
+                
+                .header .shopping-cart{
+                    position:absolute;
+                    top:110%;
+                    right:2rem;
+                    width:35rem;
+                    padding:1rem;
+                    box-shadow:var(--box-shadow);
+                    background:#999696;
+                    border-radius: .5rem;   
+                
+                }
+                
+                .header .shopping-cart .box{
+                    display:flex;
+                    align-items:center;
+                    gap:1rem;
+                    position:relative;
+                    margin:1rem 0;
+                }
+                
+                .header .shopping-cart .box img{
+                    height:10rem;
+                    width:8rem;
+                    padding-top:2rem;
+                    padding-bottom:2rem;
+                    padding-left:2rem;
+                
+                }
+                
+                .header .shopping-cart .box .fa-trash{
+                    font-size:2rem;
+                    position:absolute;
+                    top:50%;
+                    left:30rem;
+                    cursor:pointer;
+                    color:var(--light-color);
+                    transform:translateX(-50%);
+                }
+                .header .shopping-cart .box .fa-trash:hover{
+                    color:var(--dark-pink);
+                    
+                }
+                
+                .header .shopping-cart .box .content h3{
+                    color:var(--black);
+                    font-size:1.7rem;
+                    padding-bottom:1rem;
+                
+                }
+                
+                .header .shopping-cart .box .content span{
+                    color:var(--light-color);
+                    font-size:1.6rem;
+                    
+               }
+
+
+
+               <form action="submit.php" method="POST">
+                <h1>Create An Account</h1>
+                <!-- icons and fields as before -->
+            
+                <div class="input-field">
+                    <i class="fa fa-user"></i>
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
+                <div class="input-field">
+                    <i class="fa fa-envelope"></i>
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+            
+                <div class="input-field">
+                    <i class="fa fa-lock"></i>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                
+                <button type="submit">Sign-Up</button>
+            </form>
+
+            
+
+
+            <?php
+// Database connection details
+$servername = "localhost"; // Replace with your database server
+$username = "root";        // Replace with your database username
+$password = "";            // Replace with your database password
+$dbname = "your_database"; // Replace with your database name
+
+// Create a connection to the database
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+// Check if the form data is submitted
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Sanitize and retrieve form data
+    $username = $conn->real_escape_string($_POST['username']);
+    $email = $conn->real_escape_string($_POST['email']);
+    $password = $conn->real_escape_string($_POST['password']);
+    
+    // You should hash the password before storing it for security
+    $hashed_password = password_hash($password, PASSWORD_BCRYPT);
+    
+    // SQL query to insert the data into the database
+    $sql = "INSERT INTO users (username, email, password) VALUES ('$username', '$email', '$hashed_password')";
+
+    // Check if the query was successful
+    if ($conn->query($sql) === TRUE) {
+        // Redirect to home.html
+        header("Location: home.html");
+        exit(); // Ensure no further code is executed
+    } else {
+        echo "Error: " . $sql . "<br>" . $conn->error;
+    }
+}
+
+// Close the database connection
+$conn->close();
+?>
+
+
+
+
+
+// document.getElementById('feedback-form').addEventListener('submit', function(event) {
+    //     event.preventDefault();
+        
+    //     const name = document.getElementById('name').value;
+    //     const email = document.getElementById('email').value;
+    //     const feedback = document.getElementById('feedback').value;
+        
+    //     // Perform any validation or data processing here
+        
+    //     // For demonstration, just show the confirmation message
+    //     document.getElementById('confirmation-message').style.display = 'block';
+        
+    //     // Optionally, you can clear the form after submission
+    //     document.getElementById('feedback-form').reset();
+        
+    //     // Clear the rating selection
+    //     highlightStars(0);
+    // });
+    

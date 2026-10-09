@@ -1,0 +1,245 @@
+/* =========================================================
+   COMMON ADMIN SIDEBAR
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 270px;
+    height: 100vh;
+
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    background: #2c3e50;
+    color: white;
+
+    padding: 25px 20px;
+
+    overflow-y: auto;
+
+    z-index: 1000;
+}
+
+
+/* =========================
+   ADMIN PROFILE
+========================= */
+
+.admin-section {
+    text-align: center;
+}
+
+.profile-icon {
+    width: 95px;
+    height: 95px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background: #2980b9;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 42px;
+    font-weight: 500;
+
+    color: white;
+}
+
+.admin-section h2 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 30px;
+    color: white;
+}
+
+
+/* =========================
+   SIDEBAR MENU
+========================= */
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    margin-bottom: 10px;
+}
+
+
+/* =========================
+   SIDEBAR LINKS
+========================= */
+
+.sidebar li a,
+.logout a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px 15px;
+
+    border-radius: 6px;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 17px;
+
+    background: #34495e;
+
+    transition: all 0.3s ease;
+}
+
+
+/* =========================
+   ICONS
+========================= */
+
+.sidebar a i {
+    width: 20px;
+
+    text-align: center;
+
+    font-size: 16px;
+}
+
+
+/* =========================
+   HOVER
+========================= */
+
+.sidebar a:hover {
+
+    background: #2980b9;
+
+    transform: translateX(3px);
+}
+
+
+/* =========================
+   ACTIVE PAGE
+========================= */
+
+.sidebar a.active {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================
+   SUBMENU
+========================= */
+
+.sidebar li.submenu {
+
+    margin-left: 20px;
+}
+
+.sidebar li.submenu a {
+
+    background: #3d5369;
+
+    font-size: 15px;
+
+    padding: 11px 14px;
+}
+
+.sidebar li.submenu a:hover {
+
+    background: #2980b9;
+}
+
+
+/* =========================
+   LOGOUT
+========================= */
+
+.logout {
+
+    position: absolute;
+
+    bottom: 25px;
+
+    left: 20px;
+    right: 20px;
+}
+
+.logout a {
+
+    background: #c0392b;
+}
+
+.logout a:hover {
+
+    background: #e74c3c;
+}
+
+
+/* =========================
+   SIDEBAR SCROLLBAR
+========================= */
+
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #536779;
+    border-radius: 10px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 220px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .sidebar {
+
+        position: relative;
+
+        width: 100%;
+
+        height: auto;
+
+        min-height: auto;
+
+        padding-bottom: 25px;
+    }
+
+    .logout {
+
+        position: static;
+
+        margin-top: 20px;
+    }
+}

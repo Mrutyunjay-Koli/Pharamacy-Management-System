@@ -1,0 +1,255 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f7f6;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.header .logo img {
+    height: 40px;
+}
+
+.navbar a {
+    margin-left: 1.5rem;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    color: #2e8b57;
+}
+
+.header-icons a {
+    color: #333;
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+
+.prescription-upload-wrapper {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem;
+}
+
+/* FORM CARD */
+
+.upload-form-card {
+    background: #fff;
+    max-width: 560px;
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    padding: 2.5rem 2rem;
+}
+
+.upload-form-heading {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.prescription-icon {
+    font-size: 2.4rem;
+    color: #2e8b57;
+    margin-bottom: 0.6rem;
+}
+
+.upload-form-heading h1 {
+    font-size: 1.5rem;
+    color: #222;
+    margin-bottom: 0.5rem;
+}
+
+.upload-form-heading p {
+    color: #777;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.error-box {
+    background: #fdeeee;
+    border: 1px solid #f4c7c7;
+    color: #c0392b;
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.88rem;
+}
+
+.error-box ul {
+    padding-left: 1.1rem;
+}
+
+.upload-form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.upload-form-card label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: -0.4rem;
+}
+
+.upload-form-card input[type="text"],
+.upload-form-card input[type="tel"],
+.upload-form-card input[type="email"],
+.upload-form-card textarea {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    resize: none;
+    width: 100%;
+}
+
+.upload-form-card input:focus,
+.upload-form-card textarea:focus {
+    outline: none;
+    border-color: #2e8b57;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 480px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.file-upload-box {
+    border: 1.5px dashed #ccc;
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    background: #fafafa;
+}
+
+.file-upload-box input[type="file"] {
+    font-size: 0.88rem;
+}
+
+.file-hint {
+    font-size: 0.75rem;
+    color: #999;
+}
+
+.submit-btn {
+    margin-top: 0.6rem;
+    padding: 0.85rem 1.2rem;
+    background: #2e8b57;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background 0.2s ease;
+}
+
+.submit-btn:hover {
+    background: #256e46;
+}
+
+/* CONFIRMATION CARD */
+
+.upload-confirm-card {
+    background: #fff;
+    max-width: 520px;
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    padding: 2.5rem 2rem;
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 3.5rem;
+    color: #2ecc71;
+    margin-bottom: 0.75rem;
+}
+
+.upload-confirm-card h2 {
+    font-size: 1.5rem;
+    color: #222;
+    margin-bottom: 0.6rem;
+}
+
+.upload-confirm-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.8rem;
+}
+
+.upload-confirm-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-secondary,
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary {
+    background: #eee;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #ddd;
+}
+
+.btn-primary {
+    background: #2e8b57;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #256e46;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: #777;
+    font-size: 0.85rem;
+}

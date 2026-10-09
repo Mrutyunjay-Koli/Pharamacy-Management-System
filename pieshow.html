@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX Table</title>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            fetch('piefetch.php') // Fetch data from piefetch.php
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json(); // Convert response to JSON
+                })
+                .then(data => {
+                    console.log("Fetched Data:", data); // Log the entire data to see its structure
+
+                    let tableBody = document.getElementById("table-body");
+                    tableBody.innerHTML = ""; // Clear previous data
+
+                    if (!Array.isArray(data) || data.length === 0) {
+                        console.error("No data found!");
+                        tableBody.innerHTML = "<tr><td colspan='2'>No data found</td></tr>";
+                        return;
+                    }
+
+                    // Process each row of data
+                    data.forEach((row, index) => {
+                        console.log(`Row ${index + 1}:`, row); // Log each row data
+
+                        if (!row.price || !row.stock) {  // Check for missing fields
+                            console.error(`Undefined row data in row ${index + 1}:`, row);
+                            return;  // Skip this row if it has missing data
+                        }
+
+                        // Create a new table row
+                        let tr = `<tr>
+                                    <td>${row.price}</td>
+                                    <td>${row.stock}</td>
+                                  </tr>`;
+                        tableBody.innerHTML += tr;
+                    });
+                })
+                .catch(error => {
+                    console.error("Error fetching data:", error);
+                    document.body.innerHTML = "<h2 style='color:red;'>Error fetching data! Check console for details.</h2>";
+                });
+        });
+    </script>
+    <style>
+        table {
+            width: 50%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Product Prices and Stock</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Price</th>
+            <th>Stock</th>
+        </tr>
+    </thead>
+    <tbody id="table-body">
+        <tr><td colspan="2">Loading data...</td></tr>
+    </tbody>
+</table>
+
+</body>
+</html>

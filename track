@@ -1,0 +1,288 @@
+To track orders for the checkout page described earlier, you would typically need a backend system to store and retrieve order data. Here’s a simplified example using PHP and a MySQL database to handle the order tracking functionality.
+
+1. Backend Setup (PHP & MySQL)
+Create a MySQL Database
+First, you need to set up a MySQL database to store the order information. Here’s a simple SQL script to create an orders table:
+
+sql
+Copy code
+CREATE DATABASE pharmacy;
+
+USE pharmacy;
+
+CREATE TABLE orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(20),
+    address TEXT,
+    city VARCHAR(100),
+    state VARCHAR(100),
+    zip VARCHAR(20),
+    payment_method VARCHAR(50),
+    status VARCHAR(50) DEFAULT 'Processing',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+PHP Code for Checkout (checkout.php)
+This script handles the form submission and inserts the order data into the database:
+
+php
+Copy code
+<?php
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "pharmacy";
+
+// Create connection
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+// Collect and sanitize input
+$fullName = $_POST['fullName'];
+$email = $_POST['email'];
+$phone = $_POST['phone'];
+$address = $_POST['address'];
+$city = $_POST['city'];
+$state = $_POST['state'];
+$zip = $_POST['zip'];
+$paymentMethod = $_POST['paymentMethod'];
+
+// Insert into database
+$sql = "INSERT INTO orders (full_name, email, phone, address, city, state, zip, payment_method)
+VALUES ('$fullName', '$email', '$phone', '$address', '$city', '$state', '$zip', '$paymentMethod')";
+
+if ($conn->query($sql) === TRUE) {
+    echo "Order placed successfully";
+} else {
+    echo "Error: " . $sql . "<br>" . $conn->error;
+}
+
+$conn->close();
+?>
+PHP Code for Tracking (track_order.php)
+This script fetches and returns the order status based on the order number:
+
+php
+Copy code
+<?php
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "pharmacy";
+
+// Create connection
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+// Get order number
+$orderNumber = $_GET['orderNumber'];
+
+// Query to fetch order status
+$sql = "SELECT * FROM orders WHERE id = ?";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("i", $orderNumber);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result->num_rows > 0) {
+    $order = $result->fetch_assoc();
+    echo "Order #{$orderNumber} is currently {$order['status']}.";
+} else {
+    echo "Order not found.";
+}
+
+$stmt->close();
+$conn->close();
+?>
+2. Frontend for Tracking
+Update the tracking form to query the backend and display the status:
+
+html
+Copy code
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Tracking</title>
+    <style>
+        /* Add the same styling as before or adjust as needed */
+    </style>
+</head>
+<body>
+
+<div class="tracking-container">
+    <h2>Track Your Order</h2>
+    <form id="trackingForm" onsubmit="trackOrder(event)">
+        <label for="orderNumber">Enter Your Order Number</label>
+        <input type="text" id="orderNumber" name="orderNumber" placeholder="Order Number" required>
+        <input type="submit" value="Track Order">
+    </form>
+    <div id="orderStatus" class="status"></div>
+</div>
+
+<script>
+    function trackOrder(event) {
+        event.preventDefault();  // Prevent form submission
+
+        const orderNumber = document.getElementById('orderNumber').value;
+        const orderStatus = document.getElementById('orderStatus');
+
+        fetch(`track_order.php?orderNumber=${orderNumber}`)
+            .then(response => response.text())
+            .then(data => {
+                orderStatus.textContent = data;
+            })
+            .catch(error => {
+                orderStatus.textContent = 'Error tracking order.';
+            });
+    }
+</script>
+
+</body>
+</html>
+Summary
+checkout.php: Handles the order placement and saves order details.
+track_order.php: Retrieves order status based on the order number.
+Tracking Page: Uses JavaScript to fetch order status and display it dynamically.
+Replace the MySQL connection credentials with your actual database credentials. Ensure your server is properly configured to run PHP scripts and connect to the MySQL database.
+
+
+
+
+
+
+
+
+
+//stock Update
+
+function deductStockQuantity(medicineName, quantity) {
+  // Make an AJAX request to your server to deduct the stock quantity
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', 'deduct-stock.php', true);
+  xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+
+  var data = 'medicineName=' + medicineName + '&quantity=' + quantity;
+  xhr.send(data);
+
+  xhr.onload = function() {
+      if (xhr.status === 200) {
+          console.log('Stock quantity deducted successfully!');
+      } else {
+          console.error('Error deducting stock quantity:', xhr.statusText);
+      }
+  };
+}
+
+function orderNow(button) {
+  var name = button.getAttribute('data-name');
+  var price = button.getAttribute('data-price');
+  var image = button.getAttribute('data-image');
+  var quantity = button.getAttribute('data-stock-quantity');
+
+  // Get the cart items from local storage
+  var cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+  // Check if the item is already in the cart
+  var itemIndex = cartItems.findIndex(function(item) {
+      return item.name === name;
+  });
+
+  if (itemIndex === -1) {
+      // Add the item to the cart
+      cartItems.push({
+          name: name,
+          price: price,
+          image: image,
+          quantity: 1
+      });
+  } else {
+      // Increment the quantity of the item in the cart
+      cartItems[itemIndex].quantity;
+  }
+
+  // Update the cart items in local storage
+  localStorage.setItem('cartItems', JSON.stringify(cartItems));
+
+  // Deduct the stock quantity
+  deductStockQuantity(name, cartItems[itemIndex].quantity);
+
+  // Redirect to the checkout page
+  // window.location.href = 'checkout.html';
+}
+
+
+
+
+
+
+//php stock 
+
+
+
+<?php
+// Connect to your database or storage system
+$conn = mysqli_connect('localhost', 'root', '', 'stockupdate');
+
+// Check connection
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+// Get the medicine name and quantity from the request
+$medicineName = $_POST['medicineName'];
+$quantity = $_POST['quantity'];
+$stmt = $conn->prepare("SELECT stock FROM medicinesup WHERE name = ?");
+$stmt->bind_param("s", $medicineName);
+if (!$stmt->execute()) {
+    echo "Error executing query: " . $stmt->error;
+    exit;
+}
+$result = $stmt->get_result();
+$row = $result->fetch_assoc();
+if (!$row) {
+    echo "Medicine not found";
+    exit;
+}
+$current_stock = $row['stock'];
+
+// Update the stock quantity in the database
+$query = "UPDATE medicinesup SET stock = $current_stock - $quantity WHERE name = '$medicineName' ";
+mysqli_query($conn, $query);
+
+// Close the connection
+mysqli_close($conn);
+?>
+
+
+
+
+
+
+xhr.onload = function() {
+      if (xhr.status === 200) {
+          try {
+              var response = JSON.parse(xhr.responseText);
+              if (response.success) {
+                  console.log('Stock quantity deducted successfully!');
+              } else {
+                  console.error('Error in server response:', response.message || 'Unknown error');
+              }
+          } catch (e) {
+              console.error('Error parsing response:', e);
+          }
+      } else {
+          console.error('Error deducting stock quantity. Status:', xhr.status, 'Message:', xhr.statusText);
+      }
+  };
+

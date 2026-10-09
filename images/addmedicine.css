@@ -1,0 +1,61 @@
+/* styles.css */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 1em;
+    text-align: center;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2em;
+}
+
+.medicines, .cart {
+    background-color: #f7f7f7;
+    padding: 1em;
+    margin-bottom: 1em;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.medicines h2, .cart h2 {
+    margin-top: 0;
+}
+
+#medicine-list, #cart-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#medicine-list li, #cart-list li {
+    padding: 1em;
+    border-bottom: 1px solid #ccc;
+}
+
+#medicine-list li:last-child, #cart-list li:last-child {
+    border-bottom: none;
+}
+
+#place-order-btn {
+    background-color: #333;
+    color: #fff;
+    padding: 1em 2em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#place-order-btn:hover {
+    background-color: #444;
+}

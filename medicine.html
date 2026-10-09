@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy</title>
+    <link rel="stylesheet" href="medicines.css">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    
+</head>
+<body>
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="D:/pharmacy website/images/logo3.png">
+        </a>
+        <nav class="headbar">
+            <a href="home.html">Home</a>
+            <!-- <a href="login1.html">Login</a> -->
+            <a href="medicines.html">Medicines</a>
+            <!-- <a href="#service">Services</a> -->
+            <a href="contact.html">Contacts</a> 
+        </nav>
+        <!-- <div class="menubtn"> -->
+           <!-- <button type="submit">Helpline</button> -->
+        <!-- </div> -->
+ <div class="icon">
+        <div class="fa fa-search" id="search-btn"></div>
+        <div class="fa fa-shopping-cart" id="cart-btn"></div>
+        <div class="fa fa-upload" id="up-btn"></div>
+ </div>
+        <form class="search-form">
+            <input type="search" id="search-box" placeholder="type something ......">
+            <lable for="search-box" class="fa fa-search"></lable>
+
+        </form>
+
+<div class="image">
+    <div class="effect">
+
+    </div>
+</div>
+ <!-- The shopping cart --> 
+ <div class="shopping-cart"> 
+     <h2>Shopping Cart</h2> 
+     <div id="cart-items-container"></div> 
+          <button class="order-now1" id="order-now-btn">Order Now</button> 
+     <button class="remove-from-cart" data-index="${index}">Remove</button> 
+     <div id="order-message"></div> 
+</div> 
+
+
+<!-- upload section -->
+        <div class="upload-form">
+            <input class="default-btn" type="file" hidden>
+            <div class="btn">
+                <button onclick="active()"  class="custom-btn">Upload Pescription</button>
+            </div>
+                <div class="file-name">No file choosen</div>
+        
+        </div>
+    </header>
+
+    <!-- medicine section -->
+     <section class="top" id="top">
+        <div class="container">
+            <h1 class="heading">NEWLY LAUNCH</h1><hr>
+        </div>
+
+        <div class="box-container">
+            <div class="box">
+                <div class="slide-img">
+                    <img src="D:/pharmacy website/images/sanitizer.jpg">
+
+                   <div class="overlay">
+                    <p>this is the most hygenic product that kills 99.9% of germs.it also keeps your hands soft and moisturized.</p>
+                    <a href="#" class="learn-btn">learn more</a>
+
+                   </div>
+                </div>
+
+                <div class="stars">
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star-half-o"></i>
+                </div>
+
+                <div class="detail-box">
+                    <div class="type">
+                        <a href="#">hand sanitizer 500ml</a>
+                        <span>new arrival</span>
+                    </div>
+
+                    <a href="#" class="price">$20</a>
+
+                </div>
+                <!-- <a href="#" class="my-button" title="b-title">Order Now</a> -->
+                <!-- <a href="#" class="my-button" title="b-title">Add to cart</a> -->
+                <button class="my-button add-to-cart" data-name="face Sanitizer 500ml" data-price="20" data-image="images/logo.jpg">Add to Cart</button>
+                <!-- <a href="#" class="my-button order-now">Order Now</a> -->
+                <a href="checkout.html" class="my-button order-now" id="order-now-link" data-name="face1" data-price="20" data-image="images/logo.jpg" data-stock-quantity="1" onclick="orderNow(this)">Order Now</a>
+
+
+            </div>
+            <!-- medicine 2  -->
+            <div class="box">
+                <div class="slide-img">
+                    <img src="D:/pharmacy website/images/sunscream spray.jpg">
+
+                   <div class="overlay">
+                    <p>THIS PRODUCT PROVIDES PROJECTION FROM SUN DAMAGE </p>
+                    <a href="#" class="learn-btn">learn more</a>
+
+                   </div>
+                </div>
+
+                <div class="stars">
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star-half-o"></i>
+                </div>
+
+                <div class="detail-box">
+                    <div class="type">
+                        <a href="#">Sunscream</a>
+                        <span>new arrival</span>
+                    </div>
+
+                    <a href="#" class="price">$20</a>
+
+                </div>
+                <!-- <a href="#" class="my-button" title="b-title">Order Now</a> -->
+                <!-- <a href="#" class="my-button" title="b-title">Add to cart</a> -->
+                <button class="my-button add-to-cart" data-name="face Sanitizer 500ml" data-price="20" data-image="images/logo.jpg">Add to Cart</button>
+                <a href="#" class="my-button order-now">Order Now</a>
+
+
+            </div>
+            <!-- medicine 3 -->
+            <div class="box">
+                <div class="slide-img">
+                    <img src="D:/pharmacy website/images/colagin.jpg">
+
+                   <div class="overlay">
+                    <p>this is the most hygenic product that kills 99.9% of germs.it also keeps your hands soft and moisturized.</p>
+                    <a href="#" class="learn-btn">learn more</a>
+
+                   </div>
+                </div>
+
+                <div class="stars">
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star-half-o"></i>
+                </div>
+
+                <div class="detail-box">
+                    <div class="type">
+                        <a href="#">hand sanitizer 500ml</a>
+                        <span>new arrival</span>
+                    </div>
+
+                    <a href="#" class="price">$20</a>
+
+                </div>
+                <!-- <a href="#" class="my-button" title="b-title">Order Now</a> -->
+                <!-- <a href="#" class="my-button" title="b-title">Add to cart</a> -->
+                <button class="my-button add-to-cart" data-name="face Sanitizer 500ml" data-price="20" data-image="images/logo.jpg">Add to Cart</button>
+                <a href="#" class="my-button order-now">Order Now</a>
+
+
+            </div>
+            <!-- medicine 4 -->
+            <div class="box">
+                <div class="slide-img">
+                    <img src="D:/pharmacy website/images/gummies.jpg">
+
+                   <div class="overlay">
+                    <p>this is the most hygenic product that kills 99.9% of germs.it also keeps your hands soft and moisturized.</p>
+                    <a href="#" class="learn-btn">learn more</a>
+
+                   </div>
+                </div>
+
+                <div class="stars">
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star-half-o"></i>
+                </div>
+
+                <div class="detail-box">
+                    <div class="type">
+                        <a href="#">hand sanitizer 500ml</a>
+                        <span>new arrival</span>
+                    </div>
+
+                    <a href="#" class="price">$20</a>
+
+                </div>
+                <!-- <a href="#" class="my-button" title="b-title">Order Now</a> -->
+                <!-- <a href="#" class="my-button" title="b-title">Add to cart</a> -->
+                <button class="my-button add-to-cart" data-name="face Sanitizer 500ml" data-price="20" data-image="images/logo.jpg">Add to Cart</button>
+                <a href="#" class="my-button order-now">Order Now</a>
+
+
+            </div>
+
+            <div class="box">
+                <div class="slide-img">
+                    <img src="D:/pharmacy website/images/gummies.jpg">
+
+                   <div class="overlay">
+                    <p>this is the most hygenic product that kills 99.9% of germs.it also keeps your hands soft and moisturized.</p>
+                    <a href="#" class="learn-btn">learn more</a>
+
+                   </div>
+                </div>
+
+                <div class="stars">
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star-half-o"></i>
+                </div>
+
+                <div class="detail-box">
+                    <div class="type">
+                        <a href="#">hand sanitizer 500ml</a>
+                        <span>new arrival</span>
+                    </div>
+
+                    <a href="#" class="price">$20</a>
+
+                </div>
+                <!-- <a href="#" class="my-button" title="b-title">Order Now</a> -->
+                <!-- <a href="#" class="my-button" title="b-title">Add to cart</a> -->
+                <button class="my-button add-to-cart" data-name="face Sanitizer 500ml" data-price="20" data-image="images/logo.jpg">Add to Cart</button>
+                <a href="#" class="my-button order-now">Order Now</a>
+
+
+            </div>
+        </div>
+
+
+     </section>
+
+<!-- second section -->
+     <section class="bottom" id="bottom">
+        <div class="container">
+            <h1 class="heading">MEDICINE</h1><hr>
+        </div>
+
+        <div class="box-container">
+            <div class="box">
+                <div class="slide-img">
+                    <img src="D:/pharmacy website/images/combiflim.webp">
+                     <!-- <img src="D:/pharmacy website/images/combiflim.webp" style="width:90%; padding-left:15%;"> -->
+<!-- add this style to decrease the size of image  -->
+                   <div class="overlay">
+                    <p>this is the most hygenic product that kills 99.9% of germs.it also keeps your hands soft and moisturized.</p>
+                    <a href="#" class="learn-btn">learn more</a>
+
+                   </div>
+                </div>
+
+                <div class="stars">
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star-half-o"></i>
+                </div>
+
+                <div class="detail-box">
+                    <div class="type">
+                        <a href="#">hand sanitizer 500ml</a>
+                        <span>new arrival</span>
+                    </div>
+
+                    <a href="#" class="price">$20</a>
+
+                </div>
+                <!-- <a href="#" class="my-button" title="b-title">Order Now</a> -->
+                <!-- <a href="#" class="my-button" title="b-title">Add to cart</a> -->
+                <button class="my-button add-to-cart" data-name="face Sanitizer 500ml" data-price="20" data-image="images/logo.jpg">Add to Cart</button>
+                <a href="#" class="my-button order-now">Order Now</a>
+
+
+            </div>
+            <!-- medicine 2  -->
+            <div class="box">
+                <div class="slide-img">
+                    <img src="D:/pharmacy website/images/o doll.jpg">
+
+                   <div class="overlay">
+                    <p>this is the most hygenic product that kills 99.9% of germs.it also keeps your hands soft and moisturized.</p>
+                    <a href="#" class="learn-btn">learn more</a>
+
+                   </div>
+                </div>
+
+                <div class="stars">
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star-half-o"></i>
+                </div>
+
+                <div class="detail-box">
+                    <div class="type">
+                        <a href="#">hand sanitizer 500ml</a>
+                        <span>new arrival</span>
+                    </div>
+
+                    <a href="#" class="price">$20</a>
+
+                </div>
+                <!-- <a href="#" class="my-button" title="b-title">Order Now</a> -->
+                <!-- <a href="#" class="my-button" title="b-title">Add to cart</a> -->
+                <button class="my-button add-to-cart" data-name="face Sanitizer 500ml" data-price="20" data-image="images/logo.jpg">Add to Cart</button>
+                <a href="#" class="my-button order-now">Order Now</a>
+
+
+            </div>
+            <!-- medicine 3 -->
+            <div class="box">
+                <div class="slide-img">
+                    <img src="D:/pharmacy website/images/paracitomal.jpg">
+
+                   <div class="overlay">
+                    <p>this is the most hygenic product that kills 99.9% of germs.it also keeps your hands soft and moisturized.</p>
+                    <a href="#" class="learn-btn">learn more</a>
+
+                   </div>
+                </div>
+
+                <div class="stars">
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star-half-o"></i>
+                </div>
+
+                <div class="detail-box">
+                    <div class="type">
+                        <a href="#">face wash 500ml</a>
+                        <span>new arrival</span>
+                    </div>
+
+                    <a href="#" class="price">$20</a>
+
+                </div>
+                <!-- <a href="#" class="my-button" title="b-title">Order Now</a> -->
+                <!-- <a href="#" class="my-button" title="b-title">Add to cart</a> -->
+                <button class="my-button add-to-cart" data-name="face Sanitizer 500ml" data-price="20" data-image="images/logo.jpg">Add to Cart</button>
+                <a href="#" class="my-button order-now">Order Now</a>
+
+            </div>
+            <!-- medicine 4 -->
+            <div class="box">
+                <div class="slide-img">
+                    <img src="D:/pharmacy website/images/digin.jpg">
+
+                   <div class="overlay">
+                    <p>this is the most hygenic product that kills 99.9% of germs.it also keeps your hands soft and moisturized.</p>
+                    <a href="#" class="learn-btn">learn more</a>
+
+                   </div>
+                </div>
+
+                <div class="stars">
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star" ></i>
+                    <i class="fa fa-star-half-o"></i>
+                </div>
+
+                <div class="detail-box">
+                    <div class="type">
+                        <a href="#">hand sanitizer 500ml</a>
+                        <span>new arrival</span>
+                    </div>
+
+                    <a href="#" class="price">$40</a>
+
+                </div>
+                <!-- <a href="#" class="my-button" title="b-title">Order Now</a> -->
+                <!-- <a href="#" class="my-button" title="b-title">Add to cart</a> -->
+                <button class="my-button add-to-cart" data-name="Hand Sanitizer 500ml" data-price="40" data-image="images/logo.jpg">Add to Cart</button>
+                <a href="#" class="my-button order-now">Order Now</a>
+
+            </div>
+        </div>
+
+
+     </section>
+
+
+    <script type="text/javascript" src="med.js"></script>
+    </body>
+    </html>

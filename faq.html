@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pharmacy Website FAQ</title>
+
+    <link rel="stylesheet" href="faq.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo-area">
+        <img src="images/logo3.png" id="logo" alt="Pharmacy Logo">
+    </div>
+
+    <nav class="navbar">
+        <a href="home.html">Home</a>
+        <!-- <a href="login1.html">Login</a> -->
+        <a href="medicine2.php">Medicines</a>
+        <!-- <a href="#service">Services</a> -->
+        <a href="contact.php">Contact</a> 
+        <a href="faq.html">FAQ</a>
+        <a href="track_order.php">Track Order</a>
+    </nav>
+
+</header>
+
+
+<section class="faq-section">
+
+    <div class="faq-heading">
+        <span class="heading-icon">
+            <i class="fa-solid fa-circle-question"></i>
+        </span>
+
+        <h1>Frequently Asked Questions</h1>
+
+        <p>
+            Find answers to the most common questions about our pharmacy,
+            medicines, orders and delivery.
+        </p>
+    </div>
+
+
+    <div class="faq-container">
+
+        <div class="faq-item">
+            <h3>
+                <span>
+                    <i class="fa-solid fa-prescription-bottle-medical"></i>
+                    1. Can I order medicines without prescription?
+                </span>
+                <i class="fa-solid fa-plus faq-icon"></i>
+            </h3>
+
+            <p>
+                Yes, you can buy medicines without prescription on our website.
+                However, prescription medicines should only be purchased with
+                a valid prescription from a qualified medical professional.
+            </p>
+        </div>
+
+
+        <div class="faq-item">
+            <h3>
+                <span>
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    2. How do I know if my medication is in stock?
+                </span>
+                <i class="fa-solid fa-plus faq-icon"></i>
+            </h3>
+
+            <p>
+                You can call our pharmacy directly to confirm the availability
+                of a specific medication, or check the medicine section of
+                our website.
+            </p>
+        </div>
+
+
+        <div class="faq-item">
+            <h3>
+                <span>
+                    <i class="fa-solid fa-truck-fast"></i>
+                    3. What are your delivery options?
+                </span>
+                <i class="fa-solid fa-plus faq-icon"></i>
+            </h3>
+
+            <p>
+                We offer both in-store pickup and home delivery. You can choose
+                your preferred option during checkout. Currently, we also
+                support Cash on Delivery (COD) for home deliveries.
+            </p>
+        </div>
+
+
+        <div class="faq-item">
+            <h3>
+                <span>
+                    <i class="fa-solid fa-rotate-left"></i>
+                    4. Can I return my medications?
+                </span>
+                <i class="fa-solid fa-plus faq-icon"></i>
+            </h3>
+
+            <p>
+                Medications cannot normally be returned once they leave the
+                pharmacy. However, if there is an error in your order, please
+                contact our customer service for assistance.
+            </p>
+        </div>
+
+
+        <div class="faq-item">
+            <h3>
+                <span>
+                    <i class="fa-solid fa-headset"></i>
+                    5. How can I contact customer service?
+                </span>
+                <i class="fa-solid fa-plus faq-icon"></i>
+            </h3>
+
+            <p>
+                You can contact our customer service by phone or email.
+                Our contact details are available on the "Contact Us"
+                page of our website.
+            </p>
+        </div>
+
+
+        <div class="faq-item">
+            <h3>
+                <span>
+                    <i class="fa-solid fa-ban"></i>
+                    6. Can I cancel my order?
+                </span>
+                <i class="fa-solid fa-plus faq-icon"></i>
+            </h3>
+
+            <p>
+                You can directly call us for order cancellation within
+                30 minutes after placing the order.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="faq-footer">
+        <i class="fa-solid fa-phone"></i>
+
+        <div>
+            <h3>Still have questions?</h3>
+            <p>Feel free to contact our pharmacy team for assistance.</p>
+        </div>
+
+        <a href="contact.html">Contact Us</a>
+    </div>
+
+</section>
+
+
+<script>
+
+document.querySelectorAll('.faq-item h3').forEach(item => {
+
+    item.addEventListener('click', () => {
+
+        const faqItem = item.parentElement;
+
+        faqItem.classList.toggle('active');
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Tracking</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #e2e2e2, #ffffff);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .tracking-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .status {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="tracking-container">
+    <h2>Track Your Order</h2>
+    <form id="trackingForm" onsubmit="trackOrder(event)">
+        <label for="orderNumber">Enter Your Order Number</label>
+        <input type="text" id="orderNumber" name="orderNumber" placeholder="Order Number" required>
+        <input type="submit" value="Track Order">
+    </form>
+    <div id="orderStatus" class="status"></div>
+</div>
+
+<script>
+    function trackOrder(event) {
+        event.preventDefault();  // Prevent form submission
+
+        // Simulated response
+        const orderStatus = document.getElementById('orderStatus');
+        const orderNumber = document.getElementById('orderNumber').value;
+
+        // Simulated order status logic
+        if (orderNumber) {
+            // For demo purposes, just display a placeholder status
+            orderStatus.textContent = `Order #${orderNumber} is currently being processed.`;
+        } else {
+            orderStatus.textContent = 'Please enter a valid order number.';
+        }
+    }
+</script>
+
+</body>
+</html>

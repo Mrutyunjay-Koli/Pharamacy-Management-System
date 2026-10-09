@@ -1,0 +1,367 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f7f6;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.header .logo img {
+    height: 40px;
+}
+
+.navbar a {
+    margin-left: 1.5rem;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #2e8b57;
+}
+
+.header-icons a {
+    color: #333;
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+
+.track-wrapper {
+    max-width: 760px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+
+/* SEARCH CARD */
+
+.track-search-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    text-align: center;
+}
+
+.track-search-card h1 {
+    font-size: 1.5rem;
+    color: #222;
+    margin-bottom: 0.4rem;
+}
+
+.track-search-card > p {
+    color: #777;
+    font-size: 0.92rem;
+    margin-bottom: 1.4rem;
+}
+
+.error-box {
+    background: #fdeeee;
+    border: 1px solid #f4c7c7;
+    color: #c0392b;
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.88rem;
+    text-align: left;
+}
+
+.error-box ul {
+    padding-left: 1.1rem;
+}
+
+.track-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: left;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 480px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.track-form label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #444;
+    display: block;
+    margin-bottom: 0.35rem;
+}
+
+.track-form input {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    width: 100%;
+}
+
+.track-form input:focus {
+    outline: none;
+    border-color: #2e8b57;
+}
+
+.track-btn {
+    margin-top: 0.4rem;
+    padding: 0.8rem 1.2rem;
+    background: #2e8b57;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background 0.2s ease;
+}
+
+.track-btn:hover {
+    background: #256e46;
+}
+
+/* ORDER RESULT CARD */
+
+.order-result-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.order-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.8rem;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.order-label {
+    font-size: 0.8rem;
+    color: #999;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.order-result-header h2 {
+    font-size: 1.15rem;
+    color: #222;
+    margin-top: 0.2rem;
+}
+
+.status-pill {
+    padding: 0.4rem 1rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+    height: fit-content;
+}
+
+.status-pending {
+    background: #fff4e0;
+    color: #d98a00;
+}
+
+.status-confirmed {
+    background: #e6f0ff;
+    color: #2f6fdb;
+}
+
+.status-out_for_delivery {
+    background: #eee6ff;
+    color: #7a4fd9;
+}
+
+.status-delivered {
+    background: #e3f9e9;
+    color: #2e8b57;
+}
+
+/* STATUS TRACKER */
+
+.status-tracker {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2.2rem;
+    padding: 0 0.5rem;
+}
+
+.status-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.status-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #eee;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    border: 2px solid #eee;
+}
+
+.status-step.completed .status-dot {
+    background: #2e8b57;
+    border-color: #2e8b57;
+}
+
+.status-step-label {
+    font-size: 0.72rem;
+    color: #777;
+    text-align: center;
+    max-width: 80px;
+}
+
+.status-step.completed .status-step-label {
+    color: #2e8b57;
+    font-weight: 600;
+}
+
+.status-line {
+    flex: 1;
+    height: 3px;
+    background: #eee;
+    margin: 0 0.2rem;
+    margin-bottom: 1.6rem;
+}
+
+.status-line.completed {
+    background: #2e8b57;
+}
+
+/* ORDER ITEMS */
+
+.order-items-list h3 {
+    font-size: 1rem;
+    color: #222;
+    margin-bottom: 0.8rem;
+}
+
+.order-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.92rem;
+    color: #444;
+}
+
+.order-item-row:last-child {
+    border-bottom: none;
+}
+
+.item-name {
+    flex: 1;
+}
+
+.item-qty {
+    color: #888;
+    margin: 0 1rem;
+}
+
+.item-subtotal {
+    font-weight: 600;
+    color: #222;
+}
+
+/* ORDER FOOTER INFO */
+
+.order-footer-info {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 1.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid #eee;
+}
+
+@media (max-width: 560px) {
+    .order-footer-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+.order-footer-info .label {
+    font-size: 0.75rem;
+    color: #999;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.order-footer-info p {
+    margin-top: 0.3rem;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.order-total p {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #222;
+}
+
+/* NO ORDER FOUND */
+
+.no-order-found {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.no-order-found i {
+    font-size: 2.5rem;
+    color: #ccc;
+    margin-bottom: 0.8rem;
+}
+
+.no-order-found p {
+    color: #777;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: #777;
+    font-size: 0.85rem;
+}
